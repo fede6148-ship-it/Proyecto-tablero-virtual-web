@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi VTT</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>🎲 Mi VTT</h1>
+      <div id="player-setup">
+        <input id="player-name" type="text" placeholder="Tu nombre de jugador" />
+        <button onclick="setPlayerName()">Unirse</button>
+      </div>
+    </header>
+
+    <main id="game-area" style="display:none">
+      <!-- Panel de dados -->
+      <section id="dice-panel">
+        <h2>Tirar dados</h2>
+        <div class="dice-buttons">
+          <button onclick="rollDice('1d4')">d4</button>
+          <button onclick="rollDice('1d6')">d6</button>
+          <button onclick="rollDice('1d8')">d8</button>
+          <button onclick="rollDice('1d10')">d10</button>
+          <button onclick="rollDice('1d12')">d12</button>
+          <button onclick="rollDice('1d20')">d20</button>
+          <button onclick="rollDice('1d100')">d100</button>
+        </div>
+        <div class="custom-roll">
+          <input id="custom-formula" type="text" placeholder="ej: 2d6+3" />
+          <button onclick="rollCustom()">Tirar</button>
+        </div>
+      </section>
+
+      <!-- Chat / log de dados -->
+      <section id="chat-panel">
+        <h2>Log de mesa</h2>
+        <div id="chat-log"></div>
+        <div class="chat-input">
+          <input id="chat-input" type="text" placeholder="Escribir mensaje..." 
+                 onkeydown="if(event.key==='Enter') sendChat()" />
+          <button onclick="sendChat()">Enviar</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/client.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tirador de Dados</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="contenedor">
+    <h1>🎲 Tirador de Dados</h1>
+
+    <div class="dados">
+      <button onclick="tirarDado(4)">d4</button>
+      <button onclick="tirarDado(6)">d6</button>
+      <button onclick="tirarDado(8)">d8</button>
+      <button onclick="tirarDado(10)">d10</button>
+      <button onclick="tirarDado(12)">d12</button>
+      <button onclick="tirarDado(20)">d20</button>
+      <button onclick="tirarDado(100)">d100</button>
+    </div>
+
+    <div class="resultado" id="resultado">
+      Tirá un dado para empezar
+    </div>
+
+    <div class="historial">
+      <h3>Historial</h3>
+      <ul id="historial"></ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
